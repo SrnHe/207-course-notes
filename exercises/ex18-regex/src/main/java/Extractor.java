@@ -68,36 +68,28 @@ public class Extractor {
    */
   public static List<String> findCourseCodes(String text) {
     List<String> results = new ArrayList<>();
-    // TODO: get a Matcher for text from COURSE_CODE, then loop with find(),
-    //       adding matcher.group() to results each time.
+    Matcher matcher = COURSE_CODE.matcher(text);
+
+    while (matcher.find()) {
+      results.add(matcher.group());
+    }
+
     return results;
   }
 
-  /**
-   * Finds just the three-digit number of every course code in {@code text}, in the
-   * order they appear. For example, {@code "Take CSC207H1F before CSC236H1S."}
-   * yields {@code ["207", "236"]}.
-   *
-   * @param text the text to search
-   * @return the course numbers found, or an empty list if there are none (never null)
-   */
   public static List<String> findCourseNumbers(String text) {
     List<String> results = new ArrayList<>();
-    // TODO: same loop as above, but add matcher.group(1) — the text captured by
-    //       the parenthesised (\d{3}) group — instead of the whole match.
+    Matcher matcher = COURSE_CODE.matcher(text);
+
+    while (matcher.find()) {
+      results.add(matcher.group(1));
+    }
+
     return results;
   }
 
-  /**
-   * Returns {@code text} with every email address replaced by {@code ***}. Text
-   * that is not an email address is left exactly as it was, and text containing no
-   * email addresses is returned unchanged.
-   *
-   * @param text the text to mask
-   * @return the text with each email address replaced by {@code ***}
-   */
   public static String maskEmails(String text) {
-    // TODO: get a Matcher for text from EMAIL and return matcher.replaceAll(MASK).
-    return text;
+    Matcher matcher = EMAIL.matcher(text);
+    return matcher.replaceAll(MASK);
   }
 }
